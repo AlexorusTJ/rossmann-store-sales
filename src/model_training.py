@@ -74,6 +74,16 @@ valid_pred = np.expm1(model.predict(valid[features]))
 print(f"XGBoost RMSPE: {rmspe(valid['Sales'], valid_pred):.4f} | "
       f"test stores only: {rmspe(valid['Sales'][in_test], valid_pred[in_test]):.4f}")
 
+# --- Correction factor: RMSPE penalises over-prediction more than under-prediction,
+# so the optimal prediction is slightly below the expected value. Chosen on validation.
+factors = np.arange(0.950, 1.021, 0.001)
+scores = [rmspe(valid["Sales"], valid_pred * f) for f in factors]
+best_factor = factors[int(np.argmin(scores))]
+
+print(f"Best correction factor: {best_factor:.3f}")
+print(f"XGBoost RMSPE corrected: {min(scores):.4f} | "
+      f"test stores only: {rmspe(valid['Sales'][in_test], valid_pred[in_test] * best_factor):.4f}")
+
 n_trees = model.best_iteration + 1
 print(f"Best number of trees: {n_trees}")
 
