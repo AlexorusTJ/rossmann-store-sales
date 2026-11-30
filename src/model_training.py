@@ -92,7 +92,7 @@ final_model = XGBRegressor(n_estimators=n_trees, **params)
 final_model.fit(train[features], np.log1p(train["Sales"]))
 
 # --- Submission -------------------------------------------------------------------
-test["Sales"] = np.expm1(final_model.predict(test[features]))
+test["Sales"] = np.expm1(final_model.predict(test[features])) * best_factor
 test.loc[test["Open"] == 0, "Sales"] = 0  # closed days have zero sales
 
 SUBMISSION_DIR.mkdir(exist_ok=True)
