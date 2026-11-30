@@ -22,8 +22,8 @@ where $y_i$ is the actual sales of a store on a given day and $\hat{y}_i$ the pr
 uv sync
 kaggle competitions download -c rossmann-store-sales -p datasets
 
-uv run python src/clean_store.py         # -> clean_store.csv
-uv run python src/clean_train_test.py    # -> clean_train.csv, clean_test.csv
+uv run python src/cleaning_store.py         # -> clean_store.csv
+uv run python src/cleaning_train_test.py    # -> clean_train.csv, clean_test.csv
 uv run python src/feature_engineering.py # -> train_features.csv, test_features.csv
 uv run python src/model_training.py      # -> submissions/submission.csv
 ```
