@@ -1,7 +1,5 @@
 # Rossmann Store Sales — Forecasting
 
-> 🚧 **Work in progress**
-
 ## Problem
 
 Forecasting daily sales for 1,115 Rossmann drugstores across Germany, based on the [Kaggle Rossmann Store Sales competition](https://www.kaggle.com/c/rossmann-store-sales). Sales are influenced by promotions, competition, school and state holidays, seasonality and locality.
@@ -20,7 +18,6 @@ where $y_i$ is the actual sales of a store on a given day and $\hat{y}_i$ the pr
 
 ```bash
 uv sync
-kaggle competitions download -c rossmann-store-sales -p datasets
 
 uv run python src/cleaning_store.py         # -> clean_store.csv
 uv run python src/cleaning_train_test.py    # -> clean_train.csv, clean_test.csv

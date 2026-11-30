@@ -1,7 +1,7 @@
 """Clean store.csv and save it as clean_store.csv, ready to be merged on `Store`.
 
 Usage:
-    uv run python src/clean_store.py
+    uv run python src/cleaning_store.py
 """
 
 from pathlib import Path

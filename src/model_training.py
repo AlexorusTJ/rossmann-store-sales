@@ -1,7 +1,7 @@
 """Train an XGBoost model on Rossmann sales on only Sales >0.
 
 Usage:
-    uv run python src/train.py
+    uv run python src/model_training.py
 """
 
 from pathlib import Path

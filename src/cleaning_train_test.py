@@ -6,7 +6,7 @@ No rows are dropped here: closed days are kept so that date-based features
 "StateHoliday" = 0 renamed in "none"
 
 Usage:
-    uv run python src/clean_train_test.py
+    uv run python src/cleaning_train_test.py
 """
 
 from pathlib import Path
